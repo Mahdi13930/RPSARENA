@@ -1,73 +1,422 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RPS Arena V2</title>
-<meta name="theme-color" content="#070914">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080c17">
+<title>RPS ARENA | Download Center</title>
+
 <style>
-:root{--bg:#050712;--panel:#11182e;--text:#fff;--muted:#aeb8d4;--line:#ffffff18;--p:#8b5cf6;--c:#22d3ee;--g:#34d399;--pk:#ec4899}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(circle at 10% 5%,#8b5cf633,transparent 27%),radial-gradient(circle at 90% 10%,#22d3ee2b,transparent 25%),radial-gradient(circle at 50% 90%,#ec48991c,transparent 30%),var(--bg);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:45px 45px}
-.wrap{width:min(1120px,92%);margin:auto;position:relative}.top{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:950;font-size:21px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--p),var(--c));font-size:24px;box-shadow:0 15px 45px #22d3ee33}.lang{background:#ffffff0d;border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 14px;font-weight:800}
-.hero{text-align:center;padding:65px 0 50px}.badge{display:inline-flex;padding:8px 14px;border-radius:999px;background:#ffffff09;border:1px solid var(--line);font-size:13px}.hero h1{font-size:clamp(58px,12vw,110px);line-height:.9;letter-spacing:-6px;margin:25px 0 18px;background:linear-gradient(90deg,#fff,#c4b5fd,#67e8f9);color:transparent;background-clip:text;-webkit-background-clip:text}.hero p{max-width:760px;margin:auto;color:var(--muted);line-height:1.9;font-size:17px}.actions{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin:28px 0}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;color:#fff;padding:14px 21px;border-radius:15px;font-weight:950;border:1px solid transparent;transition:.2s}.btn:hover{transform:translateY(-3px)}.primary{color:#061019;background:linear-gradient(135deg,var(--p),var(--c));box-shadow:0 16px 45px #22d3ee22}.online{background:linear-gradient(135deg,#7c3aed,var(--pk));box-shadow:0 16px 45px #ec489922}.support{background:linear-gradient(135deg,#059669,var(--g))}.secondary{background:#ffffff09;border-color:var(--line)}.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.chips span{padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:#ffffff07;color:#cbd2e8;font-size:12px}
-.section{margin:55px 0}.title{text-align:center;font-size:31px;margin:0 0 8px}.sub{text-align:center;color:var(--muted);margin:0 0 24px}.card{background:linear-gradient(145deg,#151b34e8,#080c1be8);border:1px solid var(--line);border-radius:25px;padding:25px;box-shadow:0 24px 70px #0008;backdrop-filter:blur(15px)}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.feature{min-height:170px}.icon{font-size:31px}.feature h3{margin:10px 0 6px}.feature p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
-.v2{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.v2main h2{font-size:35px;margin:12px 0}.v2main p{color:var(--muted);line-height:1.9}.newgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.point{padding:12px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}.glow{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}.big{width:105px;height:105px;border-radius:30px;display:grid;place-items:center;font-size:50px;background:linear-gradient(135deg,#8b5cf633,#22d3ee22);border:1px solid var(--line);box-shadow:0 20px 60px #22d3ee18}
-.versions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.version h3{font-size:22px;margin:7px 0}.version p{color:var(--muted);line-height:1.7;min-height:48px}.version.current{border-color:#22d3ee55;box-shadow:0 25px 80px #22d3ee12}.tag{display:inline-block;padding:5px 9px;border-radius:9px;background:#22d3ee18;color:#67e8f9;font-size:12px;font-weight:900}
-.supportbox{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.supportbox h2{margin:0 0 8px;font-size:30px}.supportbox p{color:var(--muted);line-height:1.8;margin:0}.download{text-align:center;padding:45px}.download h2{font-size:35px;margin:0 0 8px}.download p{color:var(--muted)}
-footer{text-align:center;color:#707a99;padding:30px 0 45px;font-size:13px}.en{display:none}.english{direction:ltr}.english .fa{display:none}.english .en{display:inline}
-@media(max-width:850px){.features{grid-template-columns:1fr 1fr}.v2{grid-template-columns:1fr}.versions{grid-template-columns:1fr}.supportbox{grid-template-columns:1fr;text-align:center}}
-@media(max-width:520px){.hero{padding-top:45px}.hero h1{letter-spacing:-3px}.features{gap:9px}.card{padding:18px}.newgrid{grid-template-columns:1fr}.btn{width:100%}.actions{padding:0 5px}.title{font-size:27px}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#080c17;
+ --card:rgba(255,255,255,.075);
+ --border:rgba(255,255,255,.14);
+ --text:#f4f6ff;
+ --muted:#a3aec4;
+ --accent:#72dfff;
+ --accent2:#a88bff;
+ --shadow:0 25px 65px #0005;
+}
+body.light{
+ --bg:#e9eff8;
+ --card:rgba(255,255,255,.58);
+ --border:rgba(65,85,120,.16);
+ --text:#172238;
+ --muted:#66748b;
+ --accent:#087eae;
+ --accent2:#7653c8;
+ --shadow:0 20px 55px #3c507a20;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ color:var(--text);
+ background:var(--bg);
+ transition:.3s;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(ellipse at 12% 10%,#007fae45,transparent 37%),
+ radial-gradient(ellipse at 90% 20%,#7442b945,transparent 38%),
+ radial-gradient(ellipse at 50% 100%,#2451a630,transparent 45%);
+}
+body.light:before{
+ background:
+ radial-gradient(ellipse at 10% 10%,#75d9f455,transparent 40%),
+ radial-gradient(ellipse at 90% 20%,#bca3f555,transparent 40%);
+}
+.grid-bg{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ opacity:.1;
+ background-image:
+ linear-gradient(var(--muted) 1px,transparent 1px),
+ linear-gradient(90deg,var(--muted) 1px,transparent 1px);
+ background-size:50px 50px;
+}
+.container{width:min(1120px,92%);margin:auto}
+header{
+ height:85px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+ width:49px;height:49px;
+ display:grid;place-items:center;
+ border-radius:16px;
+ font-size:26px;
+ background:linear-gradient(145deg,#65e6ff55,#a78bfa55);
+ border:1px solid var(--border);
+ box-shadow:0 10px 30px #0003,inset 0 1px #ffffff60;
+}
+.brand-name{font-size:18px;font-weight:900;letter-spacing:1px}
+.brand-sub{
+ display:block;color:var(--muted);
+ font-size:9px;letter-spacing:2px;direction:ltr;
+}
+.actions{display:flex;gap:9px}
+.control{
+ height:41px;padding:0 13px;
+ border:1px solid var(--border);
+ background:var(--card);color:var(--text);
+ border-radius:13px;cursor:pointer;
+ font-family:inherit;backdrop-filter:blur(15px);
+}
+.control:hover{border-color:var(--accent)}
+.hero{text-align:center;padding:75px 0 55px}
+.pill{
+ display:inline-block;padding:8px 17px;
+ border:1px solid #65dfff55;
+ background:#65dfff12;color:var(--accent);
+ border-radius:50px;font-size:11px;
+}
+.hero h1{
+ font-size:clamp(38px,7vw,72px);
+ font-weight:900;line-height:1.35;
+ margin:20px 0 12px;
+}
+.gradient{
+ background:linear-gradient(90deg,#69e6ff,#9d8aff,#d7c4ff);
+ background-clip:text;color:transparent;
+}
+.hero p{
+ max-width:620px;margin:auto;
+ color:var(--muted);font-size:14px;line-height:2.2;
+}
+.line{
+ width:100px;height:3px;border-radius:5px;
+ background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);
+ margin:27px auto 0;
+ box-shadow:0 0 20px var(--accent);
+}
+.section-title{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ margin:20px 0 22px;
+}
+.section-title h2{font-size:22px;margin:0;font-weight:800}
+.section-title p{color:var(--muted);font-size:11px;margin-top:5px}
+.version-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px;padding-bottom:70px;
+}
+.card{
+ position:relative;isolation:isolate;
+ overflow:hidden;min-width:0;min-height:230px;
+ padding:23px;border-radius:24px;
+ border:1px solid var(--border);
+ background:linear-gradient(145deg,var(--card),#ffffff05);
+ backdrop-filter:blur(25px);
+ -webkit-backdrop-filter:blur(25px);
+ box-shadow:var(--shadow),inset 0 1px #ffffff25;
+ transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+.card:before{
+ content:"";position:absolute;z-index:-1;
+ width:190px;height:190px;border-radius:50%;
+ background:var(--accent);filter:blur(85px);
+ opacity:.13;top:-110px;right:-90px;
+}
+.card:after{
+ content:"";position:absolute;z-index:-1;
+ width:150px;height:150px;border-radius:50%;
+ background:var(--accent2);filter:blur(80px);
+ opacity:.14;bottom:-100px;left:-70px;
+}
+.card:hover{
+ transform:perspective(1000px) rotateX(3deg) translateY(-9px);
+ border-color:#69dfff88;
+ box-shadow:0 35px 75px #0005,0 0 30px #56dfff16;
+}
+.card-top{display:flex;align-items:center;justify-content:space-between}
+.number{
+ width:54px;height:54px;display:grid;place-items:center;
+ font-size:25px;font-weight:900;border-radius:17px;
+ background:linear-gradient(145deg,#62ddff38,#a78bfa38);
+ border:1px solid var(--border);
+ box-shadow:0 10px 25px #0003,inset 0 1px #ffffff50;
+}
+.label{
+ font-size:10px;color:var(--muted);
+ border:1px solid var(--border);
+ background:var(--card);border-radius:30px;padding:6px 11px;
+}
+.card h3{font-size:21px;font-weight:800;margin:21px 0 5px}
+.sub{color:var(--muted);font-size:11px;margin-bottom:22px}
+.download{
+ display:flex;justify-content:center;align-items:center;
+ gap:10px;width:100%;min-height:49px;
+ text-decoration:none;color:#071321;
+ font-family:inherit;font-weight:800;font-size:12px;
+ border-radius:14px;
+ background:linear-gradient(110deg,#72e8ff,#a6d9ff 55%,#c7a8ff);
+ box-shadow:0 8px 25px #4ccaff25;
+ transition:.3s;
+}
+.download:hover{
+ transform:translateY(-3px);
+ box-shadow:0 13px 30px #4ccaff50;
+}
+.download-icon{font-size:18px}
+footer{
+ border-top:1px solid var(--border);
+ padding:28px 0;text-align:center;
+ color:var(--muted);font-size:11px;line-height:2.4;
+}
+footer strong{color:var(--text);letter-spacing:2px}
+footer a{color:var(--accent);text-decoration:none}
+body.en{direction:ltr}
+body.en .brand-sub{text-align:left}
+body.en .card,body.en .section-title{text-align:left}
+body.en .section-title{direction:ltr}
+body.en footer{direction:ltr}
+@media(max-width:850px){
+ .version-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ header{height:72px}
+ .brand-name{font-size:15px}
+ .logo{width:42px;height:42px}
+ .hero{padding:48px 0 38px}
+ .hero h1{font-size:39px}
+ .hero p{font-size:12px}
+ .version-grid{grid-template-columns:1fr;gap:15px}
+ .card{min-height:215px;padding:21px}
+ .section-title h2{font-size:19px}
+ .control{height:38px;min-width:40px;padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
-<body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">🪨</div>RPS Arena</div><button class="lang" onclick="toggleLang()">🌐 <span class="fa">English</span><span class="en">فارسی</span></button></header>
 
-<section class="hero">
-<div class="badge">🚀 <span class="fa">RPS Arena V2 منتشر شد</span><span class="en">RPS Arena V2 is live</span></div>
-<h1>RPS ARENA</h1>
-<p class="fa">سنگ، کاغذ، قیچی در یک آرنای کامل؛ حالا با بخش آنلاین، زبان انگلیسی، جام‌ها، رنک، فروشگاه، جعبه‌ها و لیدربورد فصلی.</p>
-<p class="en">Rock, Paper, Scissors in a full arena — now with online play, English, cups, ranks, shop, boxes and seasonal leaderboards.</p>
-<div class="actions">
-<a class="btn primary" href="https://github.com/Mahdi13930/RPSARENA/releases/download/2.0.0/Rps%20Arena%20v2.apk">⬇️ <span class="fa">دانلود V2</span><span class="en">Download V2</span></a>
-<a class="btn online" href="https://rps-arena-online1.ly4229394.workers.dev/" target="_blank">🌐 <span class="fa">بازی آنلاین</span><span class="en">Play Online</span></a>
-<a class="btn support" href="https://daramet.com/Rps-Arena" target="_blank">💚 <span class="fa">حمایت از بازی</span><span class="en">Support</span></a>
-</div>
-<div class="chips"><span>📱 Android</span><span>🌐 Online 2P</span><span>🇮🇷 فارسی</span><span>🇬🇧 English</span><span>💾 Save</span></div>
-</section>
+<body>
+<div class="grid-bg"></div>
 
-<section class="section card v2">
-<div class="v2main">
-<span class="tag">VERSION 2</span><h2 class="fa">نسخه ۲؛ بزرگ‌تر و کامل‌تر 🔥</h2><h2 class="en">Version 2 — bigger and better 🔥</h2>
-<p class="fa">در نسخه جدید، بخش آنلاین مستقیماً از داخل بازی در دسترس است و می‌توانی وارد نسخه آنلاین شوی. زبان انگلیسی هم اضافه شده و پایداری رابط و ذخیره‌سازی بهتر شده؛ قابلیت‌های قدیمی هم حفظ شده‌اند.</p>
-<p class="en">Version 2 adds direct access to online play, English language support and improved UI/save stability while keeping the existing features.</p>
-<div class="newgrid"><div class="point">🌐 <span class="fa">ورود به بازی آنلاین</span><span class="en">Online access</span></div><div class="point">🇬🇧 <span class="fa">زبان انگلیسی</span><span class="en">English language</span></div><div class="point">🛡️ <span class="fa">رفع باگ و پایداری</span><span class="en">Bug fixes & stability</span></div><div class="point">🎮 <span class="fa">قابلیت‌های قبلی حفظ شد</span><span class="en">Old features kept</span></div></div>
-</div><div class="glow"><div class="big">🪨📄✂️</div><h3 class="fa">آرنا آماده است</h3><h3 class="en">The arena is ready</h3><a class="btn online" href="https://rps-arena-online1.ly4229394.workers.dev/" target="_blank">🌐 <span class="fa">ورود به آنلاین</span><span class="en">Enter Online</span></a></div>
-</section>
+<header class="container">
+ <div class="brand">
+  <div class="logo">✊</div>
+  <div>
+   <div class="brand-name">RPS ARENA</div>
+   <span class="brand-sub">DOWNLOAD CENTER</span>
+  </div>
+ </div>
+ <div class="actions">
+  <button class="control" id="languageBtn">EN</button>
+  <button class="control" id="themeBtn">☀</button>
+ </div>
+</header>
 
-<section class="section"><h2 class="title fa">قابلیت‌های بازی</h2><h2 class="title en">Game Features</h2><p class="sub fa">هم امکانات قدیمی، هم چیزهای جدید</p><p class="sub en">The classic features plus the new additions</p>
-<div class="features">
-<div class="card feature"><div class="icon">🏆</div><h3 class="fa">۴ جام آفلاین</h3><h3 class="en">4 Offline Cups</h3><p class="fa">محلی، استانی، کشوری و جهانی.</p><p class="en">Local, Provincial, National and World.</p></div>
-<div class="card feature"><div class="icon">👑</div><h3 class="fa">رنک و فروشگاه</h3><h3 class="en">Ranks & Shop</h3><p class="fa">رنک‌ها، قاب‌ها، استایل‌ها و آیتم‌ها.</p><p class="en">Ranks, frames, styles and items.</p></div>
-<div class="card feature"><div class="icon">🎁</div><h3 class="fa">جعبه‌ها</h3><h3 class="en">Boxes</h3><p class="fa">جعبه‌های مختلف و جوایز قابل ذخیره.</p><p class="en">Different boxes and saved rewards.</p></div>
-<div class="card feature"><div class="icon">📊</div><h3 class="fa">۱۰۰۰ رقیب AI</h3><h3 class="en">1,000 AI Rivals</h3><p class="fa">لیدربورد فصلی با پیشرفت ذخیره‌شده.</p><p class="en">Seasonal leaderboard with saved progress.</p></div>
-</div></section>
+<main class="container">
+ <section class="hero">
+  <div class="pill" data-fa="✦ مرکز رسمی دانلود بازی"
+   data-en="✦ OFFICIAL GAME DOWNLOAD CENTER">
+   ✦ مرکز رسمی دانلود بازی
+  </div>
+  <h1>
+   <span data-fa="دنیای" data-en="ENTER THE">دنیای</span>
+   <span class="gradient">RPS ARENA</span>
+  </h1>
+  <p data-fa="نسخه موردنظر خود را انتخاب کنید و وارد دنیای رقابت شوید. تمام نسخه‌های رسمی RPS Arena در این صفحه قرار دارند."
+   data-en="Choose your preferred version and enter the world of competition. All official RPS Arena releases are available here.">
+   نسخه موردنظر خود را انتخاب کنید و وارد دنیای رقابت شوید.
+   تمام نسخه‌های رسمی RPS Arena در این صفحه قرار دارند.
+  </p>
+  <div class="line"></div>
+ </section>
 
-<section class="section"><h2 class="title fa">📦 دانلود نسخه‌ها</h2><h2 class="title en">📦 Download Versions</h2><p class="sub fa">نسخه‌های قبلی را هم نگه داشتیم.</p><p class="sub en">Older versions are still available.</p>
-<div class="versions">
-<div class="card version current"><span class="tag">CURRENT</span><h3>RPS Arena V2</h3><p class="fa">نسخه فعلی با آنلاین، انگلیسی و امکانات جدید.</p><p class="en">Current release with online, English and new features.</p><a class="btn primary" href="https://github.com/Mahdi13930/RPSARENA/releases/download/2.0.0/Rps%20Arena%20v2.apk">⬇️ <span class="fa">دانلود V2</span><span class="en">Download V2</span></a></div>
-<div class="card version"><span class="tag">V1</span><h3>RPS Arena V1</h3><p class="fa">نسخه قبلی؛ برای کسانی که می‌خواهند نسخه قدیمی را داشته باشند.</p><p class="en">Previous release for anyone who wants the older version.</p><a class="btn secondary" href="https://github.com/Mahdi13930/RPSARENA/releases/tag/1.0.0" target="_blank">📦 <span class="fa">دانلود از Release</span><span class="en">Open Release</span></a></div>
-<div class="card version"><span class="tag">ARCHIVE</span><h3 class="fa">آرشیو نسخه‌ها</h3><h3 class="en">Version Archive</h3><p class="fa">هر نسخه‌ای که در آینده منتشر شود از اینجا قابل دریافت خواهد بود.</p><p class="en">Future releases will remain available here.</p><a class="btn secondary" href="https://github.com/Mahdi13930/RPSARENA/releases" target="_blank">🗃️ <span class="fa">مشاهده همه نسخه‌ها</span><span class="en">View All Releases</span></a></div>
-</div></section>
+ <section>
+  <div class="section-title">
+   <div>
+    <h2 data-fa="نسخه‌های بازی" data-en="GAME VERSIONS">نسخه‌های بازی</h2>
+    <p data-fa="نسخه موردنظر را انتخاب و دانلود کنید."
+     data-en="Select and download your preferred version.">
+     نسخه موردنظر را انتخاب و دانلود کنید.
+    </p>
+   </div>
+  </div>
 
-<section class="section card supportbox"><div><h2 class="fa">💚 حمایت از RPS Arena</h2><h2 class="en">💚 Support RPS Arena</h2><p class="fa">اگر بازی را دوست داری، می‌توانی برای ادامه توسعه و آپدیت‌ها از پروژه حمایت کنی.</p><p class="en">If you enjoy the game, you can support its continued development and updates.</p></div><a class="btn support" href="https://daramet.com/Rps-Arena" target="_blank">💚 <span class="fa">دونیت / حمایت</span><span class="en">Donate / Support</span></a></section>
+  <div class="version-grid">
 
-<section class="section card download"><h2 class="fa">🔥 آماده‌ای؟</h2><h2 class="en">🔥 Ready?</h2><p class="fa">نسخه ۲ را بگیر یا وارد آرنای آنلاین شو.</p><p class="en">Get Version 2 or enter the online arena.</p><div class="actions"><a class="btn primary" href="https://github.com/Mahdi13930/RPSARENA/releases/download/2.0.0/Rps%20Arena%20v2.apk">⬇️ <span class="fa">دانلود V2</span><span class="en">Download V2</span></a><a class="btn online" href="https://rps-arena-online1.ly4229394.workers.dev/" target="_blank">🌐 <span class="fa">بازی آنلاین</span><span class="en">Play Online</span></a></div></section>
-<footer>RPS Arena • V2 • Android + Online • © 2026</footer>
-</div>
+   <article class="card">
+    <div class="card-top">
+     <div class="number">06</div>
+     <span class="label" data-fa="آخرین نسخه" data-en="LATEST VERSION">آخرین نسخه</span>
+    </div>
+    <h3 data-fa="نسخه ۶" data-en="Version 6">نسخه ۶</h3>
+    <div class="sub">RPS Arena V6.0.0</div>
+    <a class="download"
+     href="https://github.com/Mahdi13930/RPSARENA/releases/download/6.0.0/Rps.Arena_6.apk">
+     <span class="download-icon">↓</span>
+     <span data-fa="دانلود نسخه ۶" data-en="DOWNLOAD VERSION 6">دانلود نسخه ۶</span>
+    </a>
+   </article>
+
+   <article class="card">
+    <div class="card-top">
+     <div class="number">05</div>
+     <span class="label" data-fa="نسخه منتشرشده" data-en="RELEASED VERSION">نسخه منتشرشده</span>
+    </div>
+    <h3 data-fa="نسخه ۵" data-en="Version 5">نسخه ۵</h3>
+    <div class="sub">RPS Arena V5.0.0</div>
+    <a class="download"
+     href="https://github.com/Mahdi13930/RPSARENA/releases/download/5.0.0/Rps.Arena_5.apk">
+     <span class="download-icon">↓</span>
+     <span data-fa="دانلود نسخه ۵" data-en="DOWNLOAD VERSION 5">دانلود نسخه ۵</span>
+    </a>
+   </article>
+
+   <article class="card">
+    <div class="card-top">
+     <div class="number">04</div>
+     <span class="label" data-fa="نسخه منتشرشده" data-en="RELEASED VERSION">نسخه منتشرشده</span>
+    </div>
+    <h3 data-fa="نسخه ۴" data-en="Version 4">نسخه ۴</h3>
+    <div class="sub">RPS Arena V4.0.0</div>
+    <a class="download"
+     href="https://github.com/Mahdi13930/RPSARENA/releases/download/4.0.0/Rps.Arena_4_5.apk">
+     <span class="download-icon">↓</span>
+     <span data-fa="دانلود نسخه ۴" data-en="DOWNLOAD VERSION 4">دانلود نسخه ۴</span>
+    </a>
+   </article>
+
+   <article class="card">
+    <div class="card-top">
+     <div class="number">03</div>
+     <span class="label" data-fa="نسخه منتشرشده" data-en="RELEASED VERSION">نسخه منتشرشده</span>
+    </div>
+    <h3 data-fa="نسخه ۳" data-en="Version 3">نسخه ۳</h3>
+    <div class="sub">RPS Arena V3.0.0</div>
+    <a class="download"
+     href="https://github.com/Mahdi13930/RPSARENA/releases/download/3.0.0/Rps.Arena_3.apk">
+     <span class="download-icon">↓</span>
+     <span data-fa="دانلود نسخه ۳" data-en="DOWNLOAD VERSION 3">دانلود نسخه ۳</span>
+    </a>
+   </article>
+
+   <article class="card">
+    <div class="card-top">
+     <div class="number">02</div>
+     <span class="label" data-fa="نسخه منتشرشده" data-en="RELEASED VERSION">نسخه منتشرشده</span>
+    </div>
+    <h3 data-fa="نسخه ۲" data-en="Version 2">نسخه ۲</h3>
+    <div class="sub">RPS Arena V2.0.0</div>
+    <a class="download"
+     href="https://github.com/Mahdi13930/RPSARENA/releases/download/2.0.0/Rps.Arena_2.apk">
+     <span class="download-icon">↓</span>
+     <span data-fa="دانلود نسخه ۲" data-en="DOWNLOAD VERSION 2">دانلود نسخه ۲</span>
+    </a>
+   </article>
+
+   <article class="card">
+    <div class="card-top">
+     <div class="number">01</div>
+     <span class="label" data-fa="نسخه منتشرشده" data-en="RELEASED VERSION">نسخه منتشرشده</span>
+    </div>
+    <h3 data-fa="نسخه ۱" data-en="Version 1">نسخه ۱</h3>
+    <div class="sub">RPS Arena V1.0.0</div>
+    <a class="download"
+     href="https://github.com/Mahdi13930/RPSARENA/releases/download/1.0.0/RPS-Arena.apk">
+     <span class="download-icon">↓</span>
+     <span data-fa="دانلود نسخه ۱" data-en="DOWNLOAD VERSION 1">دانلود نسخه ۱</span>
+    </a>
+   </article>
+
+  </div>
+ </section>
+</main>
+
+<footer class="container">
+ <strong>RPS ARENA</strong>
+ <div data-fa="مرکز رسمی دریافت نسخه‌های بازی"
+  data-en="OFFICIAL GAME DOWNLOAD CENTER">
+  مرکز رسمی دریافت نسخه‌های بازی
+ </div>
+ <a href="https://github.com/Mahdi13930/RPSARENA"
+  target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+ <div>© RPS Arena</div>
+</footer>
+
 <script>
-function toggleLang(){document.body.classList.toggle('english');let e=document.body.classList.contains('english');document.documentElement.lang=e?'en':'fa';document.documentElement.dir=e?'ltr':'rtl';localStorage.setItem('rpsLang',e?'en':'fa')}
-if(localStorage.getItem('rpsLang')==='en')toggleLang();
+const body=document.body;
+const themeBtn=document.getElementById("themeBtn");
+const languageBtn=document.getElementById("languageBtn");
+let language="fa";
+
+function setTheme(theme){
+ body.classList.toggle("light",theme==="light");
+ themeBtn.textContent=theme==="light"?"☾":"☀";
+ document.querySelector('meta[name="theme-color"]')
+  .setAttribute("content",theme==="light"?"#e9eff8":"#080c17");
+ try{localStorage.setItem("rps-theme",theme)}catch(e){}
+}
+
+function setLanguage(lang){
+ language=lang;
+ body.classList.toggle("en",lang==="en");
+ body.lang=lang;
+ body.dir=lang==="fa"?"rtl":"ltr";
+
+ document.querySelectorAll("[data-fa][data-en]")
+ .forEach(el=>{
+  el.textContent=lang==="fa"?el.dataset.fa:el.dataset.en;
+ });
+
+ languageBtn.textContent=lang==="fa"?"EN":"FA";
+ try{localStorage.setItem("rps-language",lang)}catch(e){}
+}
+
+themeBtn.addEventListener("click",()=>{
+ setTheme(body.classList.contains("light")?"dark":"light");
+});
+
+languageBtn.addEventListener("click",()=>{
+ setLanguage(language==="fa"?"en":"fa");
+});
+
+try{
+ setTheme(localStorage.getItem("rps-theme")==="light"?"light":"dark");
+ setLanguage(localStorage.getItem("rps-language")==="en"?"en":"fa");
+}catch(e){
+ setTheme("dark");
+ setLanguage("fa");
+}
 </script>
-</body></html>
+</body>
+</html>
